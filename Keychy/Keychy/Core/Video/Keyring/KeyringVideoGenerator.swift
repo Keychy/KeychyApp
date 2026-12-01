@@ -21,9 +21,9 @@ import Lottie
 /// 1. **Metal 설정** - GPU 디바이스 및 Command Queue 생성
 /// 2. **Scene 생성** - KeyringScene 생성 및 초기화 대기 (Setup 완료까지 최대 5초)
 /// 3. **Renderer 설정** - SKRenderer를 Metal 디바이스와 연결
-/// 4. **Writer 설정** - AVAssetWriter로 H.264 비디오 인코딩 준비 (1080x1920, 60fps)
-/// 5. **프레임 렌더링** - 300 프레임(5초, 60fps)을 GPU로 렌더링하여 비디오에 추가
-///    - 0.5초(30 프레임): 스와이프 임팩트 + 파티클 효과 + 사운드
+/// 4. **Writer 설정** - AVAssetWriter로 H.264 비디오 인코딩 준비 (1080x1920, 30fps)
+/// 5. **프레임 렌더링** - 150 프레임(5초, 30fps)을 GPU로 렌더링하여 비디오에 추가
+///    - 0.5초(15 프레임): 스와이프 임팩트 + 파티클 효과 + 사운드
 ///    - 각 프레임: Scene 업데이트 → GPU 렌더링 → PixelBuffer 생성 → 비디오 추가
 /// 6. **사운드 합성** - soundEvents 기반으로 비디오에 사운드 트랙 추가
 /// 7. **완성** - 비디오 저장 완료 및 URL 반환
