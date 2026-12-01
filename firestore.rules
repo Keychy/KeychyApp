@@ -1,0 +1,48 @@
+rules_version = '2';
+
+  service cloud.firestore {
+    match /databases/{database}/documents {
+
+      // ==============================
+      // User: 본인만 접근
+      // ==============================
+      match /User/{userId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      // ==============================
+      // Keyring: 본인 것만 수정/삭제
+      // ==============================
+      match /Keyring/{keyringId} {
+        allow read, create: if request.auth != null;
+        allow update, delete: if request.auth != null &&
+          resource.data.authorId == request.auth.uid;
+      }
+
+      // ==============================
+      // KeyringBundle: 본인 것만 수정/삭제
+      // ==============================
+      match /KeyringBundle/{bundleId} {
+        allow read, create: if request.auth != null;
+        allow update, delete: if request.auth != null &&
+          resource.data.userId == request.auth.uid;
+      }
+
+      // ==============================
+      // PostOffice: 발신자/수신자만 수정/삭제
+      // ==============================
+      match /PostOffice/{postId} {
+        allow read, create: if request.auth != null;
+        allow update, delete: if request.auth != null &&
+          (resource.data.senderId == request.auth.uid ||
+           resource.data.receiverId == request.auth.uid);
+      }
+
+      // ==============================
+      // 나머지: 로그인만 확인
+      // ==============================
+      match /{document=**} {
+        allow read, write: if request.auth != null;
+      }
+    }
+  }
