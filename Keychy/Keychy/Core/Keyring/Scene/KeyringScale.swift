@@ -13,7 +13,7 @@ import UIKit
 /// - 템플릿별 maxSize
 /// - 화면별 zoomScale
 /// - 카라비너별 뭉치 키링 스케일
-enum KeyringScale {
+nonisolated enum KeyringScale {
 
     // MARK: - 화면 종류
     enum Screen {
