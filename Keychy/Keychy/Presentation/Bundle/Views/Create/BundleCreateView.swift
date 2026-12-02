@@ -30,7 +30,7 @@ struct BundleCreateView<Route: BundleRoute>: View {
     @State var showKeyringSheet: Bool = false
 
     // 시트 높이 (DraggableSheet.onAppear에서 mediumHeight로 갱신됨)
-    @State var sheetHeight: CGFloat = UIScreen.main.bounds.height * 0.4
+    @State var sheetHeight: CGFloat = screenHeight * 0.4
 
     // 키링 선택 상태
     @State var selectedKeyrings: [Int: Keyring] = [:]
