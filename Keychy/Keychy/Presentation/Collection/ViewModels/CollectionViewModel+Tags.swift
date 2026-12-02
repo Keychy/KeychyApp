@@ -138,10 +138,9 @@ extension CollectionViewModel {
         }
         
         let dispatchGroup = DispatchGroup()
-        var updateCount = 0
         var hasError = false
         
-        for (batchIndex, batch) in batches.enumerated() {
+        for batch in batches {
             dispatchGroup.enter()
             
             // 해당 배치의 키링들 중 oldTagName을 포함하는 것만 찾기
@@ -149,11 +148,14 @@ extension CollectionViewModel {
                 .whereField(FieldPath.documentID(), in: batch)
                 .whereField("tags", arrayContains: oldTagName)
                 .getDocuments { snapshot, error in
-                    defer { dispatchGroup.leave() }
-                    
-                    guard error == nil else { completion(false); return }
+                    guard error == nil else {
+                        hasError = true
+                        dispatchGroup.leave()
+                        return
+                    }
                     
                     guard let documents = snapshot?.documents, !documents.isEmpty else {
+                        dispatchGroup.leave()
                         return
                     }
                     
@@ -169,14 +171,13 @@ extension CollectionViewModel {
                             
                             let docRef = db.collection("Keyring").document(document.documentID)
                             writeBatch.updateData(["tags": tags], forDocument: docRef)
-                            
-                            updateCount += 1
                         }
                     }
                     
-                    // 배치 커밋
+                    // 커밋 결과까지 받은 뒤에 leave 해야 notify가 쓰기 실패를 알 수 있음
                     writeBatch.commit { error in
-                        guard error == nil else { completion(false); return }
+                        if error != nil { hasError = true }
+                        dispatchGroup.leave()
                     }
                 }
         }
@@ -211,10 +212,9 @@ extension CollectionViewModel {
         }
         
         let dispatchGroup = DispatchGroup()
-        var removeCount = 0
         var hasError = false
         
-        for (batchIndex, batch) in batches.enumerated() {
+        for batch in batches {
             dispatchGroup.enter()
             
             // 해당 배치의 키링들 중 tagName을 포함하는 것만 찾기
@@ -222,14 +222,14 @@ extension CollectionViewModel {
                 .whereField(FieldPath.documentID(), in: batch)
                 .whereField("tags", arrayContains: tagName)
                 .getDocuments { snapshot, error in
-                    defer { dispatchGroup.leave() }
-                    
-                    if let error = error {
+                    guard error == nil else {
                         hasError = true
+                        dispatchGroup.leave()
                         return
                     }
                     
                     guard let documents = snapshot?.documents, !documents.isEmpty else {
+                        dispatchGroup.leave()
                         return
                     }
                     
@@ -241,16 +241,12 @@ extension CollectionViewModel {
                         writeBatch.updateData([
                             "tags": FieldValue.arrayRemove([tagName])
                         ], forDocument: docRef)
-                        
-                        removeCount += 1
                     }
                     
-                    // 배치 커밋
+                    // 커밋 결과까지 받은 뒤에 leave 해야 notify가 쓰기 실패를 알 수 있음
                     writeBatch.commit { error in
-                        if let error = error {
-                            // 삭제 실패
-                            hasError = true
-                        }
+                        if error != nil { hasError = true }
+                        dispatchGroup.leave()
                     }
                 }
         }
