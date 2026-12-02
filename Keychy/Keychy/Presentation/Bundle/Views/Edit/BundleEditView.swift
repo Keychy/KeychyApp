@@ -101,7 +101,7 @@ struct BundleEditView<Route: BundleRoute>: View {
         .onAppear {
             // 화면이 나타날 때마다 데이터 새로고침
             Task {
-                await bundleVM.refreshEditData()
+                await bundleVM.refreshItemsKeepingSelection()
             }
             TabBarManager.hide()
             bundleVM.resetSheetFilterState()

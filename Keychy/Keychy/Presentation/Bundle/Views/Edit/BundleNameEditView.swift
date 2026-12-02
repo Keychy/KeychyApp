@@ -56,13 +56,7 @@ struct BundleNameEditView<Route: BundleRoute>: View {
             TabBarManager.hide()
             
             Task {
-                await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-                    bundleVM.fetchAllBackgrounds { _ in
-                        bundleVM.fetchAllCarabiners { _ in
-                            continuation.resume()
-                        }
-                    }
-                }
+                await bundleVM.fetchBackgroundsAndCarabiners()
             }
         }
         // 키보드 높이 변경 시 SwiftUI 애니메이션 비활성화
