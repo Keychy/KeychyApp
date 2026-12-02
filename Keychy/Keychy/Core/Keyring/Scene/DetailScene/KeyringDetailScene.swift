@@ -279,7 +279,7 @@ class KeyringDetailScene: SKScene {
     }
 
     func applyWelcomeImpulse() {
-        guard let body = bodyNode, isReady else { return }
+        guard bodyNode != nil, isReady else { return }
         
         // 파티클이 터질 정도의 속도 (speed > 1250)
         let welcomeVelocity = CGVector(dx: 2000, dy: 0)

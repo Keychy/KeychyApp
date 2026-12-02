@@ -63,8 +63,8 @@ extension CollectionViewModel {
                 guard let document = snapshot,
                       document.exists,
                       let data = document.data(),
-                      let senderId = data["senderId"] as? String,
-                      let keyringId = data["keyringId"] as? String else {
+                      data["senderId"] is String,
+                      data["keyringId"] is String else {
                     print("PostOffice 문서 데이터 없음")
                     completion(nil)
                     return

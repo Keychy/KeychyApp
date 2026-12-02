@@ -68,7 +68,7 @@ extension BundleCompleteView {
     /// 이미지 캡처 및 저장 (메인 함수) - 로컬 데이터 사용
     func captureAndSaveImage() {
         guard let carabiner = bundleVM.selectedCarabiner,
-              let background = bundleVM.selectedBackground else { return }
+              bundleVM.selectedBackground != nil else { return }
 
         // 캡쳐 시작
         withAnimation(.none) {

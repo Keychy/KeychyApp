@@ -23,10 +23,6 @@ struct cardPagerView<Content: View>: View {
                 HStack(spacing: cardSpacing) {
                     ForEach(0..<pageCount, id: \.self) { index in
                         GeometryReader { cardGeometry in
-                            let minX = cardGeometry.frame(in: .global).minX
-                            let screenMidX = screenWidth/2
-                            let cardMidX = cardWidth / 2
-                            
                             withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
                                 content(index)
                             }

@@ -214,7 +214,6 @@ struct UniformCompositionView: View {
                 ).size().width
             }
             let totalWidth = charWidths.reduce(0, +)
-            let totalAngle = totalWidth / radius
             // 곡률 정규화 (0.16 → 0, 0.84 → 1) → 자간 0에서 점진적 증가
             let normalized = (curvature - 0.16) / (0.84 - 0.16)
             let letterSpacing: CGFloat = 8.0 * normalized
@@ -225,7 +224,6 @@ struct UniformCompositionView: View {
 
             for i in 0..<chars.count {
                 let charWidth = charWidths[i]
-                let charAngle = charWidth / radius
                 let spacedCharAngle = (charWidth + letterSpacing) / radius
                 let midAngle = currentAngle + spacedCharAngle / 2
 

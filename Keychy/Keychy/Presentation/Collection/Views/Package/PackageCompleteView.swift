@@ -129,7 +129,7 @@ struct PackageCompleteView: View {
         db.collection("User")
             .document(keyring.authorId)
             .getDocument { snapshot, error in
-                if let error = error {
+                if error != nil {
                     self.authorName = "알 수 없음"
                     return
                 }
@@ -151,7 +151,7 @@ struct PackageCompleteView: View {
         db.collection("PostOffice")
             .document(postOfficeId)
             .getDocument { snapshot, error in
-                if let error = error {
+                if error != nil {
                     return
                 }
                 

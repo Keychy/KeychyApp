@@ -34,7 +34,7 @@ extension CollectionViewModel {
         db.collection("User")
             .document(userId)
             .getDocument { snapshot, error in
-                if let error = error {
+                if error != nil {
                     completion(false)
                     return
                 }
@@ -62,7 +62,7 @@ extension CollectionViewModel {
         db.collection("Keyring").document(keyringId).updateData([
             "isNew": false
         ]) { error in
-            if let error = error {
+            if error != nil {
                 completion(false)
                 return
             }
