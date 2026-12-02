@@ -443,51 +443,42 @@ class MultiKeyringScene: SKScene {
     /// - 실시간 모드에서는 호출되지 않음 (SwiftUI LottieItemView 오버레이가 담당)
     /// - 전체 프리렌더링 대신 첫 프레임 1장만 렌더링하여 메모리 절약
     private func loadCarabinerLottie(side: CarabinerSide, id: String) async {
-        let carabinerWidth = self.carabinerWidth
-
-        // 백그라운드: JSON 파싱 + 첫 프레임 렌더링
+        // 백그라운드: 무거운 JSON 파싱만
         let cacheDirectory = side.cacheDirectory
-        let result = await Task.detached(priority: .userInitiated) {
-            () -> (texture: SKTexture, size: CGSize)? in
+        let animation = await Task.detached(priority: .userInitiated) { () -> LottieAnimation? in
             let cacheDir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
             let cachedURL = cacheDir.appendingPathComponent("\(cacheDirectory)/\(id).json")
-            guard FileManager.default.fileExists(atPath: cachedURL.path),
-                  let animation = LottieAnimation.filepath(cachedURL.path) else { return nil }
-
-            let aspectRatio = animation.size.height / animation.size.width
-            let renderSize = CGSize(width: carabinerWidth, height: carabinerWidth * aspectRatio)
-
-            // 첫 프레임만 렌더링 (정적 이미지로 사용)
-            let format = UIGraphicsImageRendererFormat()
-            format.scale = 2.0
-            let config = LottieConfiguration(renderingEngine: .mainThread)
-            let lottieView = LottieAnimationView(animation: animation, configuration: config)
-            lottieView.frame = CGRect(origin: .zero, size: renderSize)
-            lottieView.contentMode = .scaleAspectFit
-            lottieView.currentFrame = AnimationFrameTime(animation.startFrame)
-            lottieView.setNeedsDisplay()
-            lottieView.layer.displayIfNeeded()
-
-            let renderer = UIGraphicsImageRenderer(bounds: lottieView.bounds, format: format)
-            let image = renderer.image { context in
-                lottieView.layer.render(in: context.cgContext)
-            }
-            return (SKTexture(image: image), renderSize)
+            guard FileManager.default.fileExists(atPath: cachedURL.path) else { return nil }
+            return LottieAnimation.filepath(cachedURL.path)
         }.value
 
-        guard let result else {
-            await MainActor.run { [weak self] in self?.setCarabinerReady(side: side) }
+        // 메인: UIView(LottieAnimationView) 생성·렌더링은 메인 스레드에서만
+        guard let animation, !isCleaningUp else {
+            setCarabinerReady(side: side)
             return
         }
 
-        await MainActor.run { [weak self] in
-            guard let self, !self.isCleaningUp else {
-                self?.setCarabinerReady(side: side)
-                return
-            }
-            self.setupCarabinerLottieNode(side: side, texture: result.texture, size: result.size)
-            self.setCarabinerReady(side: side)
+        let aspectRatio = animation.size.height / animation.size.width
+        let renderSize = CGSize(width: carabinerWidth, height: carabinerWidth * aspectRatio)
+
+        // 첫 프레임만 렌더링 (정적 이미지로 사용)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 2.0
+        let config = LottieConfiguration(renderingEngine: .mainThread)
+        let lottieView = LottieAnimationView(animation: animation, configuration: config)
+        lottieView.frame = CGRect(origin: .zero, size: renderSize)
+        lottieView.contentMode = .scaleAspectFit
+        lottieView.currentFrame = AnimationFrameTime(animation.startFrame)
+        lottieView.setNeedsDisplay()
+        lottieView.layer.displayIfNeeded()
+
+        let renderer = UIGraphicsImageRenderer(bounds: lottieView.bounds, format: format)
+        let image = renderer.image { context in
+            lottieView.layer.render(in: context.cgContext)
         }
+
+        setupCarabinerLottieNode(side: side, texture: SKTexture(image: image), size: renderSize)
+        setCarabinerReady(side: side)
     }
 
     /// 카라비너 Lottie 노드 생성 및 씬에 추가 (캐시 히트/미스 공통)
