@@ -233,12 +233,12 @@ struct KeyringCustomizingView<VM: KeyringViewModelProtocol>: View {
             await viewModel.fetchEffects()
 
             // 사운드 + 파티클 병렬 프리로딩 + 최소 로딩 시간 보장
-            async let soundsTask: () = preloadAllSoundEffects()
-            async let particlesTask: () = preloadAllParticleEffects()
+            // 자식 작업을 @MainActor로 지정해 VM(메인 액터)을 메인 밖으로 넘기지 않음
             async let minimumLoadingDelay: () = { try? await Task.sleep(nanoseconds: 300_000_000) }() // 0.3초
-
-            await soundsTask
-            await particlesTask
+            await withTaskGroup(of: Void.self) { group in
+                group.addTask { @MainActor in await preloadAllSoundEffects() }
+                group.addTask { @MainActor in await preloadAllParticleEffects() }
+            }
             await minimumLoadingDelay
 
             // 리소스 프리로딩 완료
@@ -306,7 +306,7 @@ struct KeyringCustomizingView<VM: KeyringViewModelProtocol>: View {
 
                 // 보유하거나 무료인 것만 로드
                 if isOwned || isFree {
-                    group.addTask {
+                    group.addTask { @MainActor in
                         await self.preloadParticle(named: particleId)
                     }
                 }
