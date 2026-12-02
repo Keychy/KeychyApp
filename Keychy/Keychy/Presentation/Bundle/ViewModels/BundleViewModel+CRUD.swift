@@ -177,10 +177,11 @@ extension BundleViewModel {
                 }
                 
                 // 새로운 번들을 메인으로 설정
+                // 바깥 notify 클로저가 이미 self를 강하게 잡고 있어 안쪽 weak는 효과가 없음
                 self.db.collection("KeyringBundle").document(documentId).updateData([
                     "isMain": isMain
-                ]) { [weak self] error in
-                    self?.handleMainBundleUpdateCompletion(
+                ]) { error in
+                    self.handleMainBundleUpdateCompletion(
                         error: error,
                         bundle: bundle,
                         isMain: isMain,

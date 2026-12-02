@@ -213,12 +213,7 @@ extension CollectionViewModel {
                         "newSoundId": newSoundId,
                         "particleId": keyringData["particleId"] as? String ?? ""
                     ]
-                }) { [weak self] (result, error) in
-                    guard let self = self else {
-                        completion(false)
-                        return
-                    }
-                    
+                }) { (result, error) in
                     if let error = error {
                         print("[Transaction 실패] \(error.localizedDescription)")
                         
