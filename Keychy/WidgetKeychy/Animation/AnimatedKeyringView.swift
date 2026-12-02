@@ -7,7 +7,7 @@
 
 import SwiftUI
 import UIKit
-import ClockHandRotationEffect
+import ClockHandKit
 
 // MARK: - Arc 마스크 Shape
 

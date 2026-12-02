@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0B453FA0CCA1E978CDA9BC75 /* ClockHandKit in Frameworks */ = {isa = PBXBuildFile; productRef = D198D40119FD4100239C9319 /* ClockHandKit */; };
 		324NSC72E34Q6L9EW2AV1KL9 /* BundleViewModel+Fetch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61SOUIL06G2NM0OODQ5MLB0A /* BundleViewModel+Fetch.swift */; };
 		38173D082EB8AD3900E36F7E /* CollectionViewModel+Tags.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38173D072EB8AD3900E36F7E /* CollectionViewModel+Tags.swift */; };
 		38173D0A2EB8AD7900E36F7E /* CategoryTabBarWithLongPress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38173D092EB8AD7900E36F7E /* CategoryTabBarWithLongPress.swift */; };
@@ -266,7 +267,6 @@
 		4C5D0BD02F595F5200242703 /* AnimationFrameStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5D0BCD2F595F5200242703 /* AnimationFrameStorage.swift */; };
 		4C5D0BD32F59609400242703 /* KeyringFrameCompositor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5D0BD12F59609400242703 /* KeyringFrameCompositor.swift */; };
 		4C5D0BD52F59623000242703 /* AnimatedKeyringView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5D0BD42F59623000242703 /* AnimatedKeyringView.swift */; };
-		4C5D0C2E2F59B72300242703 /* ClockHandRotationEffect.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C5D0C2B2F59B51400242703 /* ClockHandRotationEffect.xcframework */; };
 		4C5D12272F5DB83800242703 /* chain3_frame08.png in Resources */ = {isa = PBXBuildFile; fileRef = 4C5D11F12F5DB83800242703 /* chain3_frame08.png */; };
 		4C5D12282F5DB83800242703 /* chain5_frame11.png in Resources */ = {isa = PBXBuildFile; fileRef = 4C5D12132F5DB83800242703 /* chain5_frame11.png */; };
 		4C5D12292F5DB83800242703 /* chain5_frame24.png in Resources */ = {isa = PBXBuildFile; fileRef = 4C5D12202F5DB83800242703 /* chain5_frame24.png */; };
@@ -357,8 +357,6 @@
 		4C5D127E2F5DB83800242703 /* chain3_frame17.png in Resources */ = {isa = PBXBuildFile; fileRef = 4C5D11FA2F5DB83800242703 /* chain3_frame17.png */; };
 		4C5D127F2F5DB83800242703 /* chain1_frame12.png in Resources */ = {isa = PBXBuildFile; fileRef = 4C5D11D62F5DB83800242703 /* chain1_frame12.png */; };
 		4C5D12802F5DB83800242703 /* chain5_frame19.png in Resources */ = {isa = PBXBuildFile; fileRef = 4C5D121B2F5DB83800242703 /* chain5_frame19.png */; };
-		4C5D12812F61961000242703 /* ClockHandRotationEffect.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4C5D0C2B2F59B51400242703 /* ClockHandRotationEffect.xcframework */; };
-		4C5D12822F61961000242703 /* ClockHandRotationEffect.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 4C5D0C2B2F59B51400242703 /* ClockHandRotationEffect.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		4C65303B2EBA5FA0000F8154 /* CheckmarkAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C65303A2EBA5FA0000F8154 /* CheckmarkAlert.swift */; };
 		4C65303E2EBA6042000F8154 /* ImageSaveAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C65303D2EBA6042000F8154 /* ImageSaveAlert.swift */; };
 		4C6530442EBA8077000F8154 /* PurchaseSuccessAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C6530432EBA8077000F8154 /* PurchaseSuccessAlert.swift */; };
@@ -744,7 +742,6 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				4C5D12822F61961000242703 /* ClockHandRotationEffect.xcframework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1014,7 +1011,6 @@
 		4C5D0BCD2F595F5200242703 /* AnimationFrameStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimationFrameStorage.swift; sourceTree = "<group>"; };
 		4C5D0BD12F59609400242703 /* KeyringFrameCompositor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyringFrameCompositor.swift; sourceTree = "<group>"; };
 		4C5D0BD42F59623000242703 /* AnimatedKeyringView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnimatedKeyringView.swift; sourceTree = "<group>"; };
-		4C5D0C2B2F59B51400242703 /* ClockHandRotationEffect.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = ClockHandRotationEffect.xcframework; sourceTree = "<group>"; };
 		4C5D11CA2F5DB83800242703 /* chain1_frame00.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = chain1_frame00.png; sourceTree = "<group>"; };
 		4C5D11CB2F5DB83800242703 /* chain1_frame01.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = chain1_frame01.png; sourceTree = "<group>"; };
 		4C5D11CC2F5DB83800242703 /* chain1_frame02.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = chain1_frame02.png; sourceTree = "<group>"; };
@@ -1384,7 +1380,6 @@
 				38A594462EAE4EE20003D712 /* FirebaseMessaging in Frameworks */,
 				4C2525DD2F39E38C003CC5AD /* FirebaseAppCheck in Frameworks */,
 				38A594422EAE4EE20003D712 /* FirebaseCrashlytics in Frameworks */,
-				4C5D12812F61961000242703 /* ClockHandRotationEffect.xcframework in Frameworks */,
 				38A594402EAE4EE20003D712 /* FirebaseCore in Frameworks */,
 				38A594482EAE4EE20003D712 /* FirebaseStorage in Frameworks */,
 				4C6621DB2EAE0D93001760B5 /* Lottie in Frameworks */,
@@ -1399,8 +1394,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				C6B56F362EC061BB0049F969 /* SwiftUI.framework in Frameworks */,
-				4C5D0C2E2F59B72300242703 /* ClockHandRotationEffect.xcframework in Frameworks */,
 				C6B56F342EC061BB0049F969 /* WidgetKit.framework in Frameworks */,
+				0B453FA0CCA1E978CDA9BC75 /* ClockHandKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2233,14 +2228,6 @@
 			path = ObjC;
 			sourceTree = "<group>";
 		};
-		4C5D0C2C2F59B51400242703 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				4C5D0C2B2F59B51400242703 /* ClockHandRotationEffect.xcframework */,
-			);
-			path = Frameworks;
-			sourceTree = "<group>";
-		};
 		4C5D116F2F5DB7EF00242703 /* KeyringFrames */ = {
 			isa = PBXGroup;
 			children = (
@@ -2623,7 +2610,6 @@
 				C6B56F5C2EC06B310049F969 /* WidgetKeychyExtension.entitlements */,
 				4CC8D0132EF0395F00317467 /* WidgetKeychy.swift */,
 				4CC8D0152EF0395F00317467 /* WidgetKeychyBundle.swift */,
-				4C5D0C2C2F59B51400242703 /* Frameworks */,
 				4C5D0BD62F5965A200242703 /* Animation */,
 				4C5D0BD82F5965B500242703 /* Intent */,
 				4C5D0BD92F5965BE00242703 /* Resources */,
@@ -3348,8 +3334,6 @@
 			dependencies = (
 			);
 			name = MessageKeychy;
-			packageProductDependencies = (
-			);
 			productName = MessageKeychy;
 			productReference = 4C7E971B2F98E8A000C8B109 /* MessageKeychy.appex */;
 			productType = "com.apple.product-type.app-extension.messages";
@@ -3403,6 +3387,7 @@
 			);
 			name = WidgetKeychyExtension;
 			packageProductDependencies = (
+				D198D40119FD4100239C9319 /* ClockHandKit */,
 			);
 			productName = WidgetKeychyExtension;
 			productReference = C6B56F322EC061BB0049F969 /* WidgetKeychyExtension.appex */;
@@ -3444,6 +3429,7 @@
 				4C6621D92EAE0D93001760B5 /* XCRemoteSwiftPackageReference "lottie-ios" */,
 				38A5943A2EAE4EE20003D712 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				4CBBEF182EB2565900252590 /* XCRemoteSwiftPackageReference "Nuke" */,
+				D120808B1BB694B1261B1FBB /* XCRemoteSwiftPackageReference "ClockHandKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 4CEC61B22EAE071B0099ECEE /* Products */;
@@ -4408,11 +4394,12 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Keychy/Info.plist;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
 				INFOPLIST_KEY_NSCameraUsageDescription = "키링에 사용할 사진을 촬영하기 위해 카메라 접근 권한이 필요합니다.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "특정 장소에서만 활성화되는 기능을 제공하기 위해 현재 위치 정보가 필요해요";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "키링의 탭 사운드로 사용할 음성을 녹음하기 위해 마이크 접근 권한이 필요합니다.";
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "키링 이미지를 사진첩에 저장하기 위해 접근 권한이 필요합니다.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "키링 영상을 사진 앨범에 저장하기 위해 권한이 필요합니다.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "키링에 사용할 사진을 선택하기 위해 사진첩 접근 권한이 필요합니다.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -4457,11 +4444,12 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Keychy/Info.plist;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
 				INFOPLIST_KEY_NSCameraUsageDescription = "키링에 사용할 사진을 촬영하기 위해 카메라 접근 권한이 필요합니다.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "특정 장소에서만 활성화되는 기능을 제공하기 위해 현재 위치 정보가 필요해요";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "키링의 탭 사운드로 사용할 음성을 녹음하기 위해 마이크 접근 권한이 필요합니다.";
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "키링 이미지를 사진첩에 저장하기 위해 접근 권한이 필요합니다.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "키링 영상을 사진 앨범에 저장하기 위해 권한이 필요합니다.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "키링에 사용할 사진을 선택하기 위해 사진첩 접근 권한이 필요합니다.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -4498,7 +4486,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = WidgetKeychy/WidgetKeychyExtension.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
@@ -4516,7 +4504,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.KeychyOfficial.app.WidgetKeychy;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "KeychyApp Widget Distribution";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "keychy-widget";
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -4641,6 +4629,14 @@
 				minimumVersion = 12.8.0;
 			};
 		};
+		D120808B1BB694B1261B1FBB /* XCRemoteSwiftPackageReference "ClockHandKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/giljihun/ClockHandKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.1.2;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -4697,6 +4693,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 4CBBEF182EB2565900252590 /* XCRemoteSwiftPackageReference "Nuke" */;
 			productName = NukeUI;
+		};
+		D198D40119FD4100239C9319 /* ClockHandKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D120808B1BB694B1261B1FBB /* XCRemoteSwiftPackageReference "ClockHandKit" */;
+			productName = ClockHandKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

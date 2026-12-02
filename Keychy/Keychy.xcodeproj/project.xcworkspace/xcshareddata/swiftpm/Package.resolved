@@ -1,5 +1,5 @@
 {
-  "originHash" : "f675bef84b7955674010c058305b8704df738498dd243c9b833c47c80aad5e38",
+  "originHash" : "877840936d8710a5aa028805fc22b70f36d6c31c9127438478341993d93df646",
   "pins" : [
     {
       "identity" : "abseil-cpp-binary",
@@ -17,6 +17,15 @@
       "state" : {
         "revision" : "61b85103a1aeed8218f17c794687781505fbbef5",
         "version" : "11.2.0"
+      }
+    },
+    {
+      "identity" : "clockhandkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/giljihun/ClockHandKit.git",
+      "state" : {
+        "revision" : "959188c4384d4040066bf49486faa4bebf33266a",
+        "version" : "0.1.2"
       }
     },
     {
