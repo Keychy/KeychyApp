@@ -21,11 +21,11 @@ struct LottieItemView: UIViewRepresentable {
     // MARK: - 인메모리 캐시
     /// LottieAnimation.filepath()는 JSON 파싱 비용이 큼
     /// NSCache로 파싱 결과를 메모리에 유지하여 같은 에셋 재파싱 방지
-    /// NSCache는 thread-safe이므로 별도 lock 불필요
-    private static let animationCache = NSCache<NSString, AnimationWrapper>()
+    /// NSCache는 thread-safe이므로 별도 lock 불필요 — 그래서 백그라운드 접근을 허용(unsafe)
+    nonisolated(unsafe) private static let animationCache = NSCache<NSString, AnimationWrapper>()
 
     /// NSCache는 class 타입만 저장 가능 → LottieAnimation을 래핑
-    private class AnimationWrapper {
+    nonisolated private final class AnimationWrapper {
         let animation: LottieAnimation
         init(_ animation: LottieAnimation) { self.animation = animation }
     }
@@ -104,7 +104,7 @@ struct LottieItemView: UIViewRepresentable {
     // MARK: - Animation Loading
     /// 인메모리 캐시 → 디스크 순서로 LottieAnimation 로드
     /// 백그라운드 스레드에서 호출되므로 메인 스레드를 블로킹하지 않음
-    private static func loadAnimation(assetId: String, directory: String) -> LottieAnimation? {
+    nonisolated private static func loadAnimation(assetId: String, directory: String) -> LottieAnimation? {
         let key = "\(directory)/\(assetId)" as NSString
 
         // 1. 인메모리 캐시 히트 → 즉시 반환 (JSON 재파싱 없음)
