@@ -65,9 +65,13 @@ class LottieItemManager {
     func downloadCarabinerLottie(_ carabiner: Carabiner) async {
         guard let carabinerId = carabiner.id, carabiner.isLottie else { return }
 
+        // URL은 async let 밖(메인)에서 미리 꺼내 둠 — Carabiner 모델이 메인 액터 소속
+        let backLottieURL = carabiner.backLottieURL
+        let frontLottieURL = carabiner.frontLottieURL
+
         // 뒷면/앞면 병렬 다운로드
         async let backDownload: Void = {
-            if let backURL = carabiner.backLottieURL {
+            if let backURL = backLottieURL {
                 await self.downloadLottie(
                     id: carabinerId,
                     remoteURL: backURL,
@@ -77,7 +81,7 @@ class LottieItemManager {
         }()
 
         async let frontDownload: Void = {
-            if let frontURL = carabiner.frontLottieURL {
+            if let frontURL = frontLottieURL {
                 await self.downloadLottie(
                     id: carabinerId,
                     remoteURL: frontURL,

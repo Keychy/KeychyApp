@@ -342,9 +342,9 @@ private class KeyringPickerCell: UICollectionViewCell {
                   let data = try? Data(contentsOf: url),
                   let image = UIImage(data: data) else { return }
 
-            Self.thumbnailCache.setObject(image, forKey: targetID as NSString)
-
             await MainActor.run { [weak self] in
+                Self.thumbnailCache.setObject(image, forKey: targetID as NSString)
+
                 // 비동기 로드 도중 셀이 재사용되어 다른 키링을 표시 중이면 무시
                 guard let self = self, self.currentKeyringID == targetID else { return }
                 self.thumbnailView.image = image
