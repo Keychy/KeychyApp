@@ -28,7 +28,8 @@ class KeyringCacheManager {
     
     // MARK: - 백그라운드/포그라운드 관찰
     private func setupBackgroundObserver() {
-        Task { @MainActor in
+        Task { @MainActor [weak self] in
+            guard let self else { return }
             // 백그라운드 진입
             self.backgroundObserver = NotificationCenter.default.addObserver(
                 forName: UIApplication.willResignActiveNotification,
