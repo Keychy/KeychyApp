@@ -77,20 +77,18 @@ extension CollectionView {
             return
         }
         
-        collectionViewModel.renameTag(
-            uid: uid,
-            oldName: renamingCategory,
-            newName: newCategoryName
-        ) { success in
-            if success {
-                if selectedCategory == renamingCategory {
-                    selectedCategory = "전체"
-                }
-                fetchUserData()
-            }
-        }
-        
+        let oldName = renamingCategory
+        let newName = newCategoryName
         newCategoryName = ""
+
+        Task {
+            guard await collectionViewModel.renameTag(uid: uid, oldName: oldName, newName: newName) else { return }
+            // 보고 있던 탭이면 바뀐 이름의 탭에 머묾
+            if selectedCategory == oldName {
+                selectedCategory = newName
+            }
+            fetchUserData()
+        }
     }
     
     // 태그 삭제
@@ -100,26 +98,20 @@ extension CollectionView {
             return
         }
         
-        collectionViewModel.deleteTag(
-            uid: uid,
-            tagName: deletingCategory
-        ) { success in
-            if success {
-                if selectedCategory == deletingCategory {
-                    selectedCategory = "전체"
-                }
-                
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.3) {
-                    fetchUserData()
-                    deletingCategory = ""
-                }
-            } else {
-                showDeleteCompleteAlert = false
-                deletingCategory = ""
-            }
-        }
-        
+        let tagName = deletingCategory
         deletingCategory = ""
+
+        Task {
+            guard await collectionViewModel.deleteTag(uid: uid, tagName: tagName) else { return }
+            if selectedCategory == tagName {
+                selectedCategory = "전체"
+            }
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+                showDeleteCompleteAlert = true
+            }
+            try? await Task.sleep(for: .seconds(1.3))
+            fetchUserData()
+        }
     }
     
     // MARK: - 인벤토리 관리
