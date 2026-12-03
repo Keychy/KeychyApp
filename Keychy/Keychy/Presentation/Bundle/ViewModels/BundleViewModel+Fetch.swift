@@ -9,6 +9,7 @@
 //
 // Firebase 데이터 읽기
 // - fetchAllBundles: 사용자 뭉치 로드
+// - fetchBackgroundsAndCarabiners: 배경·카라비너 병렬 로드
 // - fetchAllBackgrounds: 배경 로드
 // - fetchAllCarabiners: 카라비너 로드
 // - fetchKeyringInfo: 키링 정보 로드
@@ -54,67 +55,65 @@ extension BundleViewModel {
             }
     }
 
+    // MARK: - 배경 + 카라비너 병렬 로드
+
+    func fetchBackgroundsAndCarabiners() async {
+        async let backgrounds: Void = fetchAllBackgrounds()
+        async let carabiners: Void = fetchAllCarabiners()
+        _ = await (backgrounds, carabiners)
+    }
+
     // MARK: - 전체 배경 로드 + 소유 여부 표시
 
-    func fetchAllBackgrounds(completion: @escaping (Bool) -> Void) {
+    func fetchAllBackgrounds() async {
         isLoading = true
-        Task {
-            await dataManager.fetchBackgroundsIfNeeded()
+        await dataManager.fetchBackgroundsIfNeeded()
 
-            let items = backgrounds
-            let ownedIds = UserManager.shared.currentUser?.backgrounds ?? []
-            let decorated = items.map { bg in
-                BackgroundViewData(background: bg, isOwned: ownedIds.contains(bg.id ?? ""))
-            }
+        let items = backgrounds
+        let ownedIds = UserManager.shared.currentUser?.backgrounds ?? []
+        let decorated = items.map { bg in
+            BackgroundViewData(background: bg, isOwned: ownedIds.contains(bg.id ?? ""))
+        }
 
-            // Lottie 배경 JSON 병렬 다운로드 (뷰 렌더링 전 완료 보장)
-            let lottieBackgrounds = items.filter { $0.isLottie }
-            await withTaskGroup(of: Void.self) { group in
-                for bg in lottieBackgrounds {
-                    group.addTask {
-                        await LottieItemManager.shared.downloadBackgroundLottie(bg)
-                    }
+        // Lottie 배경 JSON 병렬 다운로드 (뷰 렌더링 전 완료 보장)
+        let lottieBackgrounds = items.filter { $0.isLottie }
+        await withTaskGroup(of: Void.self) { group in
+            for bg in lottieBackgrounds {
+                group.addTask {
+                    await LottieItemManager.shared.downloadBackgroundLottie(bg)
                 }
             }
-
-            await MainActor.run {
-                self.backgroundViewData = decorated
-                self.isLoading = false
-                completion(true)
-            }
         }
+
+        backgroundViewData = decorated
+        isLoading = false
     }
 
     // MARK: - 전체 카라비너 로드 + 소유 여부 표시
 
-    func fetchAllCarabiners(completion: @escaping (Bool) -> Void) {
+    func fetchAllCarabiners() async {
         isLoading = true
-        Task {
-            await dataManager.fetchCarabinersIfNeeded()
+        selectedCarabiner = carabiners.first
+        await dataManager.fetchCarabinersIfNeeded()
 
-            let items = carabiners
-            let ownedIds = UserManager.shared.currentUser?.carabiners ?? []
-            let decorated = items.map { cb in
-                CarabinerViewData(carabiner: cb, isOwned: ownedIds.contains(cb.id ?? ""))
-            }
+        let items = carabiners
+        let ownedIds = UserManager.shared.currentUser?.carabiners ?? []
+        let decorated = items.map { cb in
+            CarabinerViewData(carabiner: cb, isOwned: ownedIds.contains(cb.id ?? ""))
+        }
 
-            // Lottie 카라비너 JSON 병렬 다운로드 (뷰 렌더링 전 완료 보장)
-            let lottieCarabiners = items.filter { $0.isLottie }
-            await withTaskGroup(of: Void.self) { group in
-                for cb in lottieCarabiners {
-                    group.addTask {
-                        await LottieItemManager.shared.downloadCarabinerLottie(cb)
-                    }
+        // Lottie 카라비너 JSON 병렬 다운로드 (뷰 렌더링 전 완료 보장)
+        let lottieCarabiners = items.filter { $0.isLottie }
+        await withTaskGroup(of: Void.self) { group in
+            for cb in lottieCarabiners {
+                group.addTask {
+                    await LottieItemManager.shared.downloadCarabinerLottie(cb)
                 }
             }
-
-            await MainActor.run {
-                self.carabinerViewData = decorated
-                self.isLoading = false
-                completion(true)
-            }
         }
-        selectedCarabiner = carabiners.first
+
+        carabinerViewData = decorated
+        isLoading = false
     }
 
     // MARK: - 단일 키링 정보 로드

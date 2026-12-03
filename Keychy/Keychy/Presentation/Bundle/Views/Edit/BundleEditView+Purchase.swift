@@ -123,7 +123,7 @@ extension BundleEditView {
                 }
             }
 
-            await bundleVM.refreshEditData()
+            await bundleVM.refreshItemsKeepingSelection()
 
             // 1초 후 알럿 자동 닫기 및 저장 후 화면 이동
             try? await Task.sleep(for: .seconds(1))

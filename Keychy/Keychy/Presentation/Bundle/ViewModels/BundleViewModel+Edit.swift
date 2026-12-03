@@ -11,7 +11,7 @@
 // - createKeyringDataListFromSelected: 키링 → Scene 데이터
 // - convertBundleToSelectedKeyrings: 뭉치 → 편집용 변환
 // - convertSelectedKeyringsToBundleFormat: 편집용 → 뭉치 변환
-// - refreshEditData: 편집 화면 새로고침
+// - refreshItemsKeepingSelection: 배경·카라비너 새로고침(선택 유지)
 // - saveBundleChanges: Firebase 저장
 // - sortedKeyringsForSelection: 키링 정렬
 
@@ -117,27 +117,18 @@ extension BundleViewModel {
 
     // MARK: - 데이터 새로고침
 
-    /// 편집 화면 데이터 새로고침 (구매 상태 업데이트)
-    func refreshEditData() async {
+    /// 배경·카라비너 새로고침 (구매 상태 업데이트), 선택은 유지
+    func refreshItemsKeepingSelection() async {
         let currentBackgroundId = newSelectedBackground?.background.id
         let currentCarabinerId = newSelectedCarabiner?.carabiner.id
 
-        await withCheckedContinuation { continuation in
-            fetchAllBackgrounds { _ in
-                if let bgId = currentBackgroundId {
-                    self.newSelectedBackground = self.backgroundViewData.first { $0.background.id == bgId }
-                }
-                continuation.resume()
-            }
-        }
+        await fetchBackgroundsAndCarabiners()
 
-        await withCheckedContinuation { continuation in
-            fetchAllCarabiners { _ in
-                if let cbId = currentCarabinerId {
-                    self.newSelectedCarabiner = self.carabinerViewData.first { $0.carabiner.id == cbId }
-                }
-                continuation.resume()
-            }
+        if let bgId = currentBackgroundId {
+            newSelectedBackground = backgroundViewData.first { $0.background.id == bgId }
+        }
+        if let cbId = currentCarabinerId {
+            newSelectedCarabiner = carabinerViewData.first { $0.carabiner.id == cbId }
         }
     }
 

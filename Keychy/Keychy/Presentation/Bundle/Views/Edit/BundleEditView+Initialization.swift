@@ -47,15 +47,7 @@ extension BundleEditView {
     }
     
     func loadBackgroundAndCarabiner() async {
-        // 배경 + 카라비너 병렬 로드
-        async let bgTask: Void = withCheckedContinuation { continuation in
-            bundleVM.fetchAllBackgrounds { _ in continuation.resume() }
-        }
-        async let cbTask: Void = withCheckedContinuation { continuation in
-            bundleVM.fetchAllCarabiners { _ in continuation.resume() }
-        }
-        await bgTask
-        await cbTask
+        await bundleVM.fetchBackgroundsAndCarabiners()
 
         // 현재 뭉치의 배경/카라비너로 초기화
         if let selectedBundle = bundleVM.selectedBundle {
