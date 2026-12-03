@@ -109,7 +109,6 @@ extension CollectionView {
             withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
                 showDeleteCompleteAlert = true
             }
-            try? await Task.sleep(for: .seconds(1.3))
             fetchUserData()
         }
     }
