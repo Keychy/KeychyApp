@@ -30,6 +30,15 @@ extension CollectionView {
                 .zIndex(302)
         }
         
+        if collectionViewModel.isUpdatingTag {
+            ZStack {
+                Color.black20
+                    .ignoresSafeArea()
+                LoadingAlert(type: .short40, message: nil)
+            }
+            .zIndex(304)
+        }
+        
         if showInvenExpandAlert || showPurchaseSuccessAlert || showPurchaseFailAlert {
             invenAlertOverlay
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -153,11 +162,9 @@ extension CollectionView {
             showDeleteAlert = false
         }
         
+        // 완료 팝업은 삭제가 실제로 성공한 뒤 confirmDeleteCategory에서 표시
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
             confirmDeleteCategory()
-            withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-                showDeleteCompleteAlert = true
-            }
         }
     }
     

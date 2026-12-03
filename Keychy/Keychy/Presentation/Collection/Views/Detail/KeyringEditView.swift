@@ -110,6 +110,10 @@ struct KeyringEditView: View {
                             showAddTagAlert = false
                         }
                         viewModel.addNewTag(uid: userManager.userUID, newTagName: tag)
+                        // 새로 만든 태그는 이 키링에 바로 선택 (키링 만들기 화면과 동일)
+                        if !editedTags.contains(tag) {
+                            editedTags.append(tag)
+                        }
                         newTagName = ""
                     }
                 )

@@ -25,6 +25,7 @@ class CollectionViewModel {
     var copyVoucher: Int = 0
     var selectedKeyrings: [Keyring] = []
     var hasNetworkError: Bool = false
+    var isUpdatingTag: Bool = false // 태그 이름 변경·삭제 중
     
     // MARK: - 탭 토글 (true = 키링, false = 뭉치)
     var collectionToggle: Bool = true {
