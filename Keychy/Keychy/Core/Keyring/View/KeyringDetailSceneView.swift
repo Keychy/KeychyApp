@@ -81,7 +81,7 @@ struct KeyringDetailSceneView: View {
         newScene.scaleMode = .resizeFill
         newScene.backgroundColor = .clear
         
-        newScene.onPlayParticleEffect = { [weak newScene] effectName in
+        newScene.onPlayParticleEffect = { effectName in
             DispatchQueue.main.async {
                 currentEffect = effectName
                 lottieID = UUID()

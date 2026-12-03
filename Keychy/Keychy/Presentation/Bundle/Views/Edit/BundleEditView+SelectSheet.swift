@@ -44,7 +44,7 @@ extension BundleEditView {
         .animation(.easeOut(duration: 0.2), value: showItemSheet)
         .onChange(of: showItemSheet) { _, isShowing in
             if isShowing {
-                sheetHeight = UIScreen.main.bounds.height * 0.4
+                sheetHeight = screenHeight * 0.4
             }
         }
     }

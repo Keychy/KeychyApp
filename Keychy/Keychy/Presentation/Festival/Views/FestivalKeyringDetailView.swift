@@ -35,8 +35,6 @@ struct FestivalKeyringDetailView: View {
     
     var body: some View {
         GeometryReader { geometry in
-            let heightRatio = screenHeight / 852
-            
             ZStack(alignment: .top) {
                 Image(.whiteBackground)
                     .resizable()

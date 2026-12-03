@@ -73,7 +73,7 @@ extension BundleDetailView {
         
         // 배경 및 카라비너 로드
         guard let cb = bundleVM.resolveCarabiner(from: bundle.selectedCarabiner),
-              let bg = WorkshopDataManager.shared.backgrounds.first(where: { $0.id == bundle.selectedBackground }) else {
+              WorkshopDataManager.shared.backgrounds.contains(where: { $0.id == bundle.selectedBackground }) else {
             await MainActor.run {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
                     uiState.isCapturing = false

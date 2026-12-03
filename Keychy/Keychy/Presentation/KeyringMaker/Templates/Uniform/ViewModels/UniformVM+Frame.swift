@@ -202,9 +202,6 @@ extension UniformVM {
             NSAttributedString(string: String(char), attributes: attrs).size().width
         }
         let totalWidth = charWidths.reduce(0, +)
-        // 총 각도 = 문자열 폭 / 반지름 (호의 길이 = 반지름 × 각도)
-        let totalAngle = totalWidth / radius
-
         // 곡률 정규화 (0.16 → 0, 0.84 → 1) → 자간을 0에서 점진적으로 증가
         let normalized = (curvature - 0.16) / (0.84 - 0.16)
         let letterSpacing: CGFloat = 8.0 * normalized
@@ -225,7 +222,6 @@ extension UniformVM {
         for i in 0..<chars.count {
             let charStr = String(chars[i])
             let charWidth = charWidths[i]
-            let charAngle = charWidth / radius
             // 글자 간격 포함한 각도
             let spacedCharAngle = (charWidth + letterSpacing) / radius
             let midAngle = currentAngle + spacedCharAngle / 2

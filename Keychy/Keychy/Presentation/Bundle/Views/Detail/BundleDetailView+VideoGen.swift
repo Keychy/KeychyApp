@@ -102,7 +102,7 @@ extension BundleDetailView {
         
         uiState.isGeneratingVideo = true
         
-        guard let bundle = bundleVM.selectedBundle,
+        guard bundleVM.selectedBundle != nil,
               let background = bundleVM.selectedBackground,
               let carabiner = bundleVM.selectedCarabiner else {
             uiState.isGeneratingVideo = false

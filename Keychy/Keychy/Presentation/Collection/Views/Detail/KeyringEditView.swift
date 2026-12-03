@@ -275,7 +275,7 @@ extension KeyringEditView {
                     .submitLabel(.done)
                     .focused($focusedField, equals: .name)
                     .disabled(!canEditName)
-                    .onChange(of: editedName) { newValue in
+                    .onChange(of: editedName) { _, newValue in
                         // WishHorse 템플릿일 때는 수정 불가
                         if keyring.selectedTemplate == "WishHorse26" {
                             return

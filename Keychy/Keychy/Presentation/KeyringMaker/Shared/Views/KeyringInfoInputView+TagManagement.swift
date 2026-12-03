@@ -149,7 +149,7 @@ extension KeyringInfoInputView {
             }
         }
         .padding(14)
-        .frame(width: UIScreen.main.bounds.width - 102)  // 좌우 51씩 여백
+        .frame(width: screenWidth - 102)  // 좌우 51씩 여백
         .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 34))
     }
 }

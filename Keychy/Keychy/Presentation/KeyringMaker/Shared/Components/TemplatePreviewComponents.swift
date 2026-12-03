@@ -160,7 +160,7 @@ extension TemplatePreviewBody {
     /// 화면 높이에 비례하는 프리뷰 이미지 크기
     /// SE3(667pt) → ~333, iPhone 16 Pro(852pt) → 386 (cap)
     private var previewImageSize: CGFloat {
-        min(386, UIScreen.main.bounds.height * 0.5)
+        min(386, screenHeight * 0.5)
     }
 
     /// 템플릿 프리뷰 이미지

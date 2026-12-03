@@ -485,7 +485,6 @@ class Showcase25BoardViewModel {
             }
             
             let showcaseDocId = document.documentID
-            let currentVotes = document.data()["votes"] as? Int ?? 0
             
             // votes 필드 +1
             try await db.collection(collectionName)

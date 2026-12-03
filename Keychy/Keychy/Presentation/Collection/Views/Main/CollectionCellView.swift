@@ -38,7 +38,7 @@ struct CollectionCellView: View {
             }
 
             // 비활성 상태 오버레이 (포장중, 출품중)
-            if let status = keyring.status.overlayInfo {
+            if keyring.status.overlayInfo != nil {
                 statusOverlay(status: keyring.status)
             }
         }

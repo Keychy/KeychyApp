@@ -1392,7 +1392,7 @@ class MultiKeyringScene: SKScene {
     private func applySwipeForceToAllKeyrings(at location: CGPoint, velocity: CGVector) {
         guard !isCleaningUp else { return }
 
-        for (index, chains) in chainNodesByKeyring {
+        for index in chainNodesByKeyring.keys {
             guard let body = bodyNodes[index] else { continue }
 
             // Body 중심 기준으로 스와이프 적용
